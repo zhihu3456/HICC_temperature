@@ -5,7 +5,7 @@ validate_axis <- function(ax) {
   if (!nrow(ax) || anyNA(ax) || is.unsorted(ax$year)) stop("Invalid daily axis")
   by_year <- split(ax$doy, ax$year)
   complete <- vapply(by_year, function(d) {
-    length(d) %in% c(360L, 365L, 366L) && all(d == seq_along(d))
+    length(d) %in% c(365L, 366L) && all(d == seq_along(d))
   }, logical(1))
   if (!all(complete)) stop("Incomplete, repeated or unordered daily records")
   invisible(ax)
@@ -71,8 +71,8 @@ adjust_window <- function(obs, hist, target, yo, yh, yt, threshold = .15) {
 }
 window_plan <- function(obs_axis, hist_axis, target_axis) {
   lapply(list(obs_axis, hist_axis, target_axis), validate_axis)
-  # ibicus RunningWindowOverDaysOfYear uses modulus 366, including for a
-  # 360/365-day model. A missing DOY simply contributes no observations.
+  # ibicus uses modulus 366 for the seasonal window. Day 366 contributes
+  # no observations in a 365-day year.
   lapply(sort(unique(target_axis$doy)), function(day) {
     days <- ((day + (-15:15) - 1L) %% 366L) + 1L
     t <- which(target_axis$doy %in% days)

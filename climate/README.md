@@ -1,5 +1,22 @@
 # Bias adjustment of daily mean temperature
 
+## Original Python workflow
+
+The [Python worker](CMIP6_GPU_v6_1_original_whole_year_nat_fullgrid_worker.py) is the script used to bias-adjust daily climate-model temperatures for the study. It reads ERA5 and CMIP6 files already on the common 0.5° grid. Run it from a directory with these inputs:
+
+- `era5_0.5deg/<year>.tif` contains a year of daily ERA5 temperatures for each year from 2000 to 2014.
+- `tas_1980_2100/<model>/<experiment>_0.5deg/` holds one NetCDF file per year. Filenames must contain `tas` and a date range of the form `_YYYYMMDD-YYYYMMDD`. The worker reads historical temperatures for 2000–2014, hist-nat for 2000–2020 and ssp126, ssp245 and ssp370 for 2015–2100. CMIP6 input temperatures are in kelvin.
+
+The worker requires Python, NumPy, pandas, rasterio, SciPy, netCDF4, cftime, ibicus and a CUDA-compatible installation of CuPy. For example, with this repository cloned as `HICC_temperature` inside the input directory, run one model with:
+
+```sh
+BASD_MODELS=ACCESS-CM2 python HICC_temperature/climate/CMIP6_GPU_v6_1_original_whole_year_nat_fullgrid_worker.py
+```
+
+By default, the worker processes all ten study models and writes annual NetCDF temperatures in °C under `tas_1980_2100/_BASD_v6_1_whole_year_nat_fullgrid/`. The `_qc/<model>/histnat_year_sampling.csv` files in that output directory record the selected years. The original worker checks several native calendar formats. The ten models in this study contributed only 365- and 366-day years, as shown in the [study schedule](histnat_schedule.csv).
+
+## R workflow for the synthetic data
+
 Step 01 reads reference and model temperatures from Feather files, adjusts each physical cell in R, and writes the corrected series to Feather. The default is serial. The grid IDs, model names, daily calendar and source-year schedule are shared across the subsequent analyses.
 
 1. Train on the local daily reference and matching historical model temperatures during 2000–2014. Adjust the historical series, the 2000–2020 natural-forcing series and the three 2015–2100 SSP series separately.
