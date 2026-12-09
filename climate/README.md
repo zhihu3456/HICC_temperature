@@ -19,7 +19,9 @@ To follow one climate model through the script, start with these functions in or
 
 The numerical work uses kelvin. Annual NetCDF outputs are in degrees Celsius. The worker records a checksum of its own source in each output directory. To resume an existing run, use the same script revision that started it. For a new run with this revision, choose a new `BASD_OUTPUT_ROOT` if earlier results are present.
 
-The worker requires Python, NumPy, pandas, rasterio, SciPy, netCDF4, cftime, ibicus and a CUDA-compatible installation of CuPy. For example, with this repository cloned as `HICC_temperature` inside the input directory, run one model with:
+The Python worker uses an NVIDIA GPU with CUDA-compatible CuPy. The study used Python 3.11.14, NumPy 1.26.4, CuPy 12.2.0, netCDF4 1.7.4 and ibicus 1.3.1, together with pandas, rasterio, SciPy and cftime. See the [software and hardware guide](../README_Code_and_Software.md#python-climate-adjustment) for the hardware used and settings that control memory demand.
+
+For example, with this repository cloned as `HICC_temperature` inside the input directory, run one model with:
 
 ```sh
 BASD_MODELS=ACCESS-CM2 python HICC_temperature/climate/CMIP6_GPU_v6_1_original_whole_year_nat_fullgrid_worker.py
