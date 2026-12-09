@@ -4,6 +4,12 @@ Analysis code for *Global trajectories of net temperature-related excess mortali
 
 Start here to run the complete synthetic example. All observations, countries, populations and climate-model members supplied here are synthetic. The example was designed to illustrate a historical net decrease, a small late-century global effect under the low pathway, and larger increases under the other two pathways. Its estimates demonstrate the analysis and have no interpretation as empirical mortality estimates.
 
+## Calendars and natural-forcing years
+
+The [hist-nat sampling table](climate/histnat_schedule.csv) records the historical natural-forcing year selected for each of the ten CMIP6 models for every year from 2021 to 2100 (800 model–year records). Each model used the same schedule across grid cells and all three SSPs. Five models used 365 days in every year. The other five matched 365-day years to historical 365-day years and 366-day years to historical 366-day years.
+
+**The synthetic example uses 365 days in every year for all ten simulated models.** It uses the same 80 source-year choices as the five study models with a no-leap calendar. [Column definitions](DATA.md).
+
 ## Run an individual analysis
 
 Open `HICC_analysis.Rproj` in RStudio. Select a numbered script in `analysis/` and click **Source**. Each script loads its packages, reads its own inputs and writes its outputs to disk. The header lists these files. Run with the project root as the working directory.
