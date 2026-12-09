@@ -44,4 +44,4 @@ The archived production records do not specify the operating-system release or t
 
 ## Licence
 
-The code is publicly accessible. The repository does not specify a software licence.
+The authors’ original code and accompanying documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Third-party software and data retain their respective terms.

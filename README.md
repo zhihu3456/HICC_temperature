@@ -23,3 +23,7 @@ The R example runs on a standard CPU. The study Python worker requires a CUDA-ca
 ## Data availability
 
 Access to the original location-level mortality records is governed by agreements with the respective data custodians. The [calendar table](climate/histnat_schedule.csv) records the natural-forcing years used by the ten study models. All synthetic models use a 365-day calendar.
+
+## Licence
+
+The authors’ original code and accompanying documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
