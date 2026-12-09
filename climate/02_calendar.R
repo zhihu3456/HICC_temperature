@@ -1,33 +1,45 @@
-# For a fixed set of complete years the Python worker uses the same schedule
-# for every model with that calendar. The bundled lookup reproduces its NumPy
-# PCG64 seed exactly, without any Python dependency at runtime.
+# Calendar names follow the time coordinate in the study's CMIP6 files.
 calendar_days <- function(year, calendar) {
   switch(calendar,
-    "360_day" = rep(360L, length(year)),
     noleap = ,
     "365_day" = rep(365L, length(year)),
-    all_leap = ,
-    "366_day" = rep(366L, length(year)),
     standard = ,
     gregorian = ,
-    proleptic_gregorian = 365L + as.integer(year %% 4 == 0 & (year %% 100 != 0 | year %% 400 == 0)),
-    julian = 365L + as.integer(year %% 4 == 0),
-    stop("Unsupported CF calendar: ", calendar)
+    proleptic_gregorian = {
+      leap <- year %% 4 == 0 & (year %% 100 != 0 | year %% 400 == 0)
+      365L + as.integer(leap)
+    },
+    stop("Calendar not used by the study models: ", calendar)
   )
 }
+
 calendar_axis <- function(years, calendar) {
-  lens <- calendar_days(years, calendar)
-  data.frame(year = rep(years, lens), doy = sequence(lens))
+  lengths <- calendar_days(years, calendar)
+  data.frame(year = rep(years, lengths), doy = sequence(lengths))
 }
+
 natural_schedule <- function(calendar, path = "climate/histnat_schedule.csv") {
-  table <- read.csv(path)
-  year <- 2021:2100
-  lengths <- calendar_days(year, calendar)
-  mode <- if (all(lengths == 360L)) "360_day" else if (all(lengths == 365L)) "noleap" else if (all(lengths == 366L)) "all_leap" else if (calendar == "julian") "julian" else "gregorian"
-  s <- table[table$calendar == mode, ]
+  study <- read.csv(path)
+  years <- 2021:2100
+  lengths <- calendar_days(years, calendar)
+
+  # The study models with the same year lengths used the same source years.
+  # The synthetic example uses the common schedule of the five no-leap models.
+  if (all(lengths == 365L)) {
+    aliases <- c("noleap", "365_day")
+    schedule_calendar <- "noleap"
+  } else {
+    aliases <- c("standard", "gregorian", "proleptic_gregorian")
+    schedule_calendar <- "gregorian"
+  }
+  columns <- c("target_year", "source_histnat_year", "n_days", "seed")
+  schedule <- unique(study[study$calendar %in% aliases, columns])
+  schedule <- schedule[order(schedule$target_year), ]
   stopifnot(
-    identical(s$target_year, year), all(s$source_histnat_year %in% 2000:2020),
-    all(calendar_days(s$source_histnat_year, calendar) == lengths)
+    identical(schedule$target_year, years),
+    identical(schedule$n_days, lengths),
+    all(schedule$source_histnat_year %in% 2000:2020),
+    all(calendar_days(schedule$source_histnat_year, calendar) == lengths)
   )
-  s
+  data.frame(calendar = schedule_calendar, schedule, row.names = NULL)
 }
