@@ -1,0 +1,5 @@
+source,files,cells_or_cities,temperature_values,identical_values,max_abs_difference_C,largest_file_MiB
+data/reference,10,1000,7665000,TRUE,0,2.04272651672363
+data/raw,100,1000,1073100000,TRUE,0,25.2910327911377
+work/corrected,100,1000,1073100000,TRUE,0,36.9915637969971
+data/city_days.feather,1,100,255673,TRUE,0,2.90684700012207

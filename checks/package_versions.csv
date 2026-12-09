@@ -1,0 +1,10 @@
+package,version
+data.table,1.18.2.1
+R.utils,2.13.0
+dlnm,2.4.10
+mixmeta,1.2.2
+MASS,7.3.65
+foreach,1.5.2
+doParallel,1.0.17
+arrow,23.0.1.2
+tidyselect,1.2.1
