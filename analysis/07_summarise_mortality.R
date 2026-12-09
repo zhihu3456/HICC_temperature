@@ -19,6 +19,10 @@ summaries <- foreach(area = areas$area) %dopar% {
   x <- read_area_draws(area)
   periods <- period_totals(x)
   annual <- period <- list()
+  common_metrics <- c(
+    "ED", "EF", "EDR", "share", "factual_ED", "natural_ED",
+    "factual_EF", "natural_EF", "factual_EDR", "natural_EDR"
+  )
   for (k in c("Heat", "Cold", "Net")) {
     annual[[k]] <- summarise_metrics(
       add_metrics(x[scheme == "A"], k), c("scenario", "year"),
@@ -27,12 +31,12 @@ summaries <- foreach(area = areas$area) %dopar% {
         "factual_EDR", "natural_EDR", "factual_EF", "natural_EF"
       )
     )
+    period_metrics <- common_metrics
+    if (k == "Heat") {
+      period_metrics <- c(period_metrics, "above_max_pct")
+    }
     period[[k]] <- summarise_metrics(
-      add_metrics(periods, k), c("period", "scenario", "scheme", "years"),
-      c(
-        "ED", "EF", "EDR", "share", "factual_ED", "natural_ED", "factual_EF", "natural_EF",
-        "factual_EDR", "natural_EDR", "above_max_pct"
-      )
+      add_metrics(periods, k), c("period", "scenario", "scheme", "years"), period_metrics
     )
   }
   annual <- rbindlist(annual, idcol = "component")

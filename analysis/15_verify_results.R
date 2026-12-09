@@ -37,6 +37,11 @@ stopifnot(nrow(qc) == 50000L, !anyDuplicated(qc, by = c("grid", "model", "experi
           all(qc$empirical_window_fraction %between% c(0, 1)),
           all(qc[, uniqueN(grid), by = .(model, experiment)]$V1 == 1000L))
 periods <- fread("results/period.csv.gz")
+above_max <- periods[metric == "above_max_pct"]
+stopifnot(
+  nrow(above_max) == nrow(periods[component == "Heat" & metric == "factual_ED"]),
+  all(above_max$component == "Heat")
+)
 totals <- periods[component == "Net" & period == "Late" & scenario == SSP[3] & scheme == "A" & metric == "ED"]
 stopifnot(abs(totals[level == "global", estimate] - totals[level == "country", sum(estimate)]) < 1e-5)
 grid <- fread("results/grid_period.csv.gz")[component == "Net" & scenario == SSP[3] & period == "Late"]
