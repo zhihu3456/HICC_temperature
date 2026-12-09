@@ -11,7 +11,7 @@ One compressed Feather V2 file, `data/city_days.feather`, holds all city observa
 
 | Source | Years inclusive | Days per cell | Purpose |
 |---|---|---:|---|
-| Daily reference | 2000–2020 | 7,665 | Train against 2000–2014 and estimate local percentiles/maximum from 2000–2019 |
+| Daily reference | 2000–2019 | 7,665 | Train against 2000–2014 and estimate local percentiles/maximum from 2000–2019 |
 | Model historical | 2000–2014 | 5,475 | Historical model training and factual history |
 | Model hist-nat | 2000–2020 | 7,665 | Natural-forcing history and balanced future whole-year samples |
 | Each of three model SSPs | 2015–2100 | 31,390 | Bias adjustment of each complete pathway. SSP2-4.5 supplies factual 2015–2020. Each pathway supplies its own 2021–2100 projection |
