@@ -1,0 +1,7 @@
+/data/
+/work/
+/models/
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
