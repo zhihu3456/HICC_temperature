@@ -6,7 +6,7 @@ Code for *Global trajectories of net temperature-related excess mortality attrib
 
 | Module | Contents |
 | --- | --- |
-| [Climate adjustment](climate/README.md) | Python code for bias-adjusting daily CMIP6 temperatures against ERA5 and sampling complete natural-forcing years. |
+| [Climate adjustment](climate/README.md) | R and Python implementations of daily temperature bias adjustment. |
 | [Mortality analysis](analysis/) | R scripts 01–15 for climate adjustment, temperature–mortality curves, excess deaths, heat adaptation and sensitivity analyses. |
 | [Example data](DATA.md) and [results](results/) | Synthetic data for 100 cities, 1,000 grid cells and ten climate models, with example tables and figures. |
 
