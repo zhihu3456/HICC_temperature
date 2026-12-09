@@ -20,7 +20,9 @@ add_metrics <- function(x, component) {
   x[, natural_EF := 100 * divide(natural, deaths)]
   x[, factual_EDR := 1e5 * divide(factual, pop)]
   x[, natural_EDR := 1e5 * divide(natural, pop)]
-  x[, above_max_pct := 100 * divide(above, FH)]
+  if (component == "Heat") {
+    x[, above_max_pct := 100 * divide(above, FH)]
+  }
   x[, component := component]
   x
 }

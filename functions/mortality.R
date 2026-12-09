@@ -1,7 +1,7 @@
 # Each column of temperatures is one complete year of daily, adjusted °C values.
 # Each column of beta is the fitted curve (first) or a matched coefficient draw.
 daily_risk_by_year <- function(temperatures, curve) {
-  stopifnot(all(is.finite(temperatures)), nrow(temperatures) %in% c(360L, 365L, 366L))
+  stopifnot(all(is.finite(temperatures)), nrow(temperatures) %in% c(365L, 366L))
   n_year <- ncol(temperatures)
   n_draw <- ncol(curve$beta)
   cold <- heat_within <- heat_above <- matrix(0, n_year, n_draw)
