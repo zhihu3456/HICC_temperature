@@ -11,7 +11,7 @@ One compressed Feather V2 file, `data/city_days.feather`, holds all city observa
 
 | Source | Years inclusive | Days per cell | Purpose |
 |---|---|---:|---|
-| Daily reference | 2000–2019 | 7,665 | Train against 2000–2014 and estimate local percentiles/maximum from 2000–2019 |
+| Daily reference | 2000–2020 | 7,665 | Use 2000–2014 to train the bias adjustment and 2000–2019 (7,300 days) to estimate local temperature percentiles and maxima |
 | Model historical | 2000–2014 | 5,475 | Historical model training and factual history |
 | Model hist-nat | 2000–2020 | 7,665 | Natural-forcing history and balanced future whole-year samples |
 | Each of three model SSPs | 2015–2100 | 31,390 | Bias adjustment of each complete pathway. SSP2-4.5 supplies factual 2015–2020. Each pathway supplies its own 2021–2100 projection |
@@ -41,7 +41,7 @@ head(city_days[city_days$locationID == "City001", ])
 |---|---|---|
 | `meta_predictors.feather` | City or physical grid (1,100 rows) | The key is `unit` (city/grid) plus `location_id` (character). The five fitted predictors are `continent`, `zone`, `gdp_pc`, `avgtas` and `rangetas`. |
 | `city_days.feather` | City and Gregorian date (255,673 rows) | `locationID`, `date`, `tas` (daily mean outdoor temperature in °C), `death.all` (observed synthetic daily all-cause death count). |
-| `annual_demography.feather` | Country–grid portion, scenario and year (266,481 rows) | Keys `portion`, `scenario`, `year`. `pop` is allocated population and `deaths` is expected annual all-cause deaths (population × national crude death rate per 1,000 ÷ 1,000). `pop_B` and `deaths_B` are the corresponding fixed-demography inputs. |
+| `annual_demography.feather` | Country–grid portion, scenario and year (266,481 rows) | Keys `portion`, `scenario`, `year`. `pop` is allocated population and `deaths` is expected annual all-cause deaths (population × national crude death rate ÷ 1,000, with the rate expressed as deaths per 1,000 people). `pop_B` and `deaths_B` are the corresponding fixed-demography inputs. |
 | `cities.csv` | City (100 rows) | `locationID`, `country`. |
 | `grid.csv` | Physical grid (1,000 rows) | `grid` (integer), `lon` and `lat` (degrees), `country` (primary country for geographic labelling). |
 | `grid_country_portions.csv` | Country–grid intersection (1,021 rows) | `portion`, `grid`, `country`, `land_share`. Shares sum to one within each grid. Demography is already allocated at this level. |
