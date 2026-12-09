@@ -2,10 +2,22 @@
 
 ## Original Python workflow
 
-The [Python worker](CMIP6_GPU_v6_1_original_whole_year_nat_fullgrid_worker.py) is the script used to bias-adjust daily climate-model temperatures for the study. It reads ERA5 and CMIP6 files already on the common 0.5° grid. Run it from a directory with these inputs:
+The [Python worker](CMIP6_GPU_v6_1_original_whole_year_nat_fullgrid_worker.py) is a readability revision of the [archived study script](https://github.com/zhihu3456/HICC_temperature/blob/v1.0.1/climate/CMIP6_GPU_v6_1_original_whole_year_nat_fullgrid_worker.py). It reads ERA5 and CMIP6 files already on the common 0.5° grid. Run it from a directory with these inputs:
 
 - `era5_0.5deg/<year>.tif` contains a year of daily ERA5 temperatures for each year from 2000 to 2014.
 - `tas_1980_2100/<model>/<experiment>_0.5deg/` holds one NetCDF file per year. Filenames must contain `tas` and a date range of the form `_YYYYMMDD-YYYYMMDD`. The worker reads historical temperatures for 2000–2014, hist-nat for 2000–2020 and ssp126, ssp245 and ssp370 for 2015–2100. CMIP6 input temperatures are in kelvin.
+
+To follow one climate model through the script, start with these functions in order:
+
+| Function | What to follow |
+| --- | --- |
+| `process_model_whole` | Locates the annual inputs and selects the ERA5-valid cells in each latitude block. |
+| `adjust_latitude_block` | Uses ERA5 and historical model temperatures from 2000–2014 to adjust the historical, hist-nat and SSP series. |
+| `gpu_apply_window` | Detrends within a seasonal window, transfers modelled quantile changes to the observations, maps target temperatures and restores the target trend. |
+| `sampling_schedule` | Selects a whole natural-forcing year of matching length for each future year. |
+| `write_pseudo_block` | Writes the selected year's temperatures on the target year's dates. Outside the ERA5 correction domain, the output retains the sampled raw hist-nat temperatures. |
+
+The numerical work uses kelvin. Annual NetCDF outputs are in degrees Celsius. The worker records a checksum of its own source in each output directory. To resume an existing run, use the same script revision that started it. For a new run with this revision, choose a new `BASD_OUTPUT_ROOT` if earlier results are present.
 
 The worker requires Python, NumPy, pandas, rasterio, SciPy, netCDF4, cftime, ibicus and a CUDA-compatible installation of CuPy. For example, with this repository cloned as `HICC_temperature` inside the input directory, run one model with:
 
